@@ -1,0 +1,31 @@
+# Run config: office_4
+# Merge order: view_selection (default) -> perception (default) -> this file (overrides)
+
+# Required
+env_profile: "configs/env/scene_level_habitat.yaml"
+env_level: "scene-level"
+env_backend: "habitat"
+scene_cfg: "configs/scenario/scene/office_4.yaml"
+out_dir: "outputs/hybrid_vggt_vlm_office_4"
+initial_dataset: "../active_benchmark/initial_518_15/office_4_seq1/nerf_dataset/train"
+
+# VLM model (set to a local path if needed)
+vlm_model_name: "OpenGVLab/InternVL2_5-8B"
+
+# Fusion (defaults match scripts/run_active_recon.sh)
+fusion_method: "weighted"
+vggt_weight: 0.5
+vlm_weight: 0.5
+
+# View selection overrides
+angle_step: 25
+num_centers: 20
+voxel_size: 0.4
+uncertainty_decay: 0.9
+top_k_views: -1
+fov_overlap_threshold: 0.5
+fov_mc_samples: 200
+disable_fov_filter: false
+initial_weight_value: 0.5
+exploration_bonus_scale: 1.0
+diversity_weight: 50.0

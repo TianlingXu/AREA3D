@@ -1,0 +1,13 @@
+# Perception / VLM policy (used by active_recon.py)
+
+vlm_model_name: "OpenGVLab/InternVL2_5-8B"
+
+fusion_method: "weighted"   # weighted | adaptive
+vggt_weight: 0.5
+vlm_weight: 0.5
+
+use_vlm_chat: true
+vlm_batch_size: 1
+vlm_max_images: null        # null = all images
+
+n_jobs: 1                   # >1 enables joblib for center scoring

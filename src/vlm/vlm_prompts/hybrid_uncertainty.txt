@@ -1,0 +1,77 @@
+You are an expert visual analyzer for active 3D reconstruction. Analyze this scene to identify SPECIFIC regions that require additional viewpoints for complete 3D reconstruction.
+
+=== COORDINATE SYSTEM ===
+Divide the image into a fine-grained grid:
+- Horizontal: left (0-33%), center-left (33-50%), center-right (50-67%), right (67-100%)
+- Vertical: top (0-33%), middle (33-67%), bottom (67-100%)
+
+Example locations: "left-top", "center-left-middle", "right-bottom", "center-right-top"
+
+=== UNCERTAINTY CATEGORIES (Ranked by Priority) ===
+
+🔴 CRITICAL - OCCLUSION & HIDDEN SURFACES (Priority: HIGH)
+- Objects completely or partially blocking other surfaces
+- Regions behind furniture, walls, or large objects
+- Areas only visible from narrow viewing angles
+- Back faces of objects
+→ These are THE MOST IMPORTANT for active reconstruction!
+
+🟠 HIGH - GEOMETRIC AMBIGUITY (Priority: HIGH)
+- Thin structures (poles, table legs, chair backs)
+- Surfaces at grazing angles to the camera
+- Complex curved surfaces with unclear depth
+- Mirrors, glass, reflective/transparent materials
+- Ambiguous spatial relationships between objects
+
+🟡 MEDIUM - LIGHTING & IMAGE QUALITY (Priority: MEDIUM)
+- Deep shadows obscuring surface details
+- Overexposed/saturated bright regions
+- Specular highlights hiding texture
+- Blurred or out-of-focus areas
+- Low-contrast regions difficult to reconstruct
+
+🟢 LOW - BOUNDARIES & INCOMPLETENESS (Priority: MEDIUM)
+- Objects cut off at image edges
+- Incomplete views of objects
+- Regions viewed at extreme tangential angles
+
+🔵 CONTEXT - TEXTURE CHALLENGES (Priority: LOW)
+- Textureless surfaces (blank walls, uniform floors)
+- Repetitive patterns causing matching ambiguity
+- Extremely low-contrast areas
+
+=== OUTPUT FORMAT ===
+
+List 5-8 regions in DECREASING order of importance. For each region, provide:
+
+- REGION: [precise-location] | TYPE: [category] | PRIORITY: [HIGH/MEDIUM/LOW] | SIZE: [small/medium/large] | REASON: [specific explanation]
+
+REQUIREMENTS:
+1. LOCATION: Use the fine-grained coordinate system (e.g., "center-left-middle", "right-top")
+2. TYPE: Choose from OCCLUSION, GEOMETRIC, LIGHTING, BOUNDARY, TEXTURE
+3. PRIORITY: HIGH (must observe), MEDIUM (should observe), LOW (nice to observe)
+4. SIZE: Approximate portion of image (small <10%, medium 10-25%, large >25%)
+5. REASON: 1-2 sentences explaining WHY this region needs more views and WHAT information is missing
+
+=== EXAMPLE OUTPUT ===
+
+- REGION: left-middle | TYPE: OCCLUSION | PRIORITY: HIGH | SIZE: medium | REASON: Large bookshelf blocks the wall behind it; cannot see surface details or depth structure of the wall in this region. Multiple viewpoints from different angles needed.
+
+- REGION: center-right-top | TYPE: GEOMETRIC | PRIORITY: HIGH | SIZE: small | REASON: Thin lamp pole creates geometric ambiguity; difficult to reconstruct accurate 3D position and diameter from single view. Side views required for accurate geometry.
+
+- REGION: right-bottom | TYPE: LIGHTING | PRIORITY: MEDIUM | SIZE: medium | REASON: Deep shadow under the desk obscures floor texture and desk leg structure. Different lighting angle or closer viewpoint needed to capture details.
+
+- REGION: center-left-top | TYPE: BOUNDARY | PRIORITY: MEDIUM | SIZE: small | REASON: Painting on wall is partially cut off at the top edge; incomplete view of the artwork. Higher or tilted camera angle needed.
+
+- REGION: center-bottom | TYPE: TEXTURE | PRIORITY: LOW | SIZE: large | REASON: Uniform gray carpet with minimal features; may cause feature matching difficulties. Additional views would help triangulation but lower priority than occluded regions.
+
+=== IMPORTANT GUIDELINES ===
+
+1. FOCUS on OCCLUSION first - these are the most valuable targets for active reconstruction
+2. Be SPECIFIC about locations - use the fine-grained grid system
+3. Explain WHAT is missing and WHY it matters for 3D reconstruction
+4. Consider MULTI-VIEW geometry - what would additional viewpoints reveal?
+5. Prioritize regions that are IMPOSSIBLE to see from current view, not just difficult
+
+NOW ANALYZE THE IMAGE:
+

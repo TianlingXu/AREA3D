@@ -1,0 +1,44 @@
+# View selection policy (used by active_recon.py)
+
+# Camera / frustum
+angle_step: 40          # deg; rotation step for candidate views
+radius: 0.8             # m; look-at radius
+fov_deg: 90.0
+min_depth_3d: 0.3       # m
+max_depth_3d: 5.0       # m
+
+# Candidate space (world); null = unlimited
+x_range: null           # [min, max]
+y_range: null
+z_range: null
+
+# Iterative greedy selection
+num_centers: 20
+voxel_size: 0.3         # m
+uncertainty_decay: 0.8  # frustum voxels *= (1 - decay)
+diversity_weight: 50.0
+top_k_views: 30         # -1 = all
+
+# FOV overlap filter (Monte Carlo)
+disable_fov_filter: false
+enable_fov_cache: false
+fov_overlap_threshold: 0.7
+fov_mc_samples: 200
+fov_aspect_ratio: 1.0
+
+# Raise FOV threshold if all candidates filtered
+fov_threshold_increment: 0.15
+fov_threshold_max: 0.99
+fov_threshold_max_increases: 4
+
+# Fallback when top-k is short
+fov_fallback_max_retries: 10
+fov_fallback_threshold_step: 0.05
+
+# Exploration bonus (initial weight)
+initial_weight_value: 50.
+exploration_bonus_scale: 1.0
+
+# Output
+save_depth: false
+depth_16bit: false

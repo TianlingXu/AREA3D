@@ -1,0 +1,13 @@
+
+replica_root: "../Replica-Dataset/replica_v1"
+scene_name: "office_2"
+
+x_range: [-2, 0.]
+y_range: [0, 0.4]
+z_range: [0.1, 1.2]
+
+pose_file: "../Replica-Dataset/Replica_Dataset/office_2/Sequence_1/traj_w_c.txt"
+scene_file: "../Replica-Dataset/replica_v1/office_2/habitat/mesh_semantic.ply"
+instance2class_mapping: "../Replica-Dataset/replica_v1/office_2/habitat/info_semantic.json"
+save_path: "../reply_semantic_nerf_out"
+inital: 15

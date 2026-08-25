@@ -1,0 +1,30 @@
+# Unreleased / not part of the public scene-level release
+src/_unreleased/
+
+
+**/__pycache__/
+*.py[cod]
+*.so
+.DS_Store
+src/.ipynb_checkpoints/
+src/cache/
+src/output_frames/
+src/run_logs/
+src/outputs/
+src/data
+src/outputs
+visualizations/
+src/*.ply
+active_benchmark/*
+datasets/*
+# Entire Replica tree is local-only (meshes, SDK clone, traj dumps).
+# Split/replay helpers live under scripts/dataset/ instead.
+Replica-Dataset/
+replica_v1/
+Replica_Dataset/
+output_frames/*
+outputs/
+output/
+lib/cmake/libmamba-spdlog/
+gaussian-splatting/
+results/

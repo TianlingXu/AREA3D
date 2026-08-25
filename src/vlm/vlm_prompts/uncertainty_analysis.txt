@@ -1,0 +1,43 @@
+You are analyzing an image for 3D reconstruction. Your task is to identify regions with HIGH UNCERTAINTY that need more observations.
+
+IMAGE DIMENSIONS: This image is approximately 800x800 pixels. When describing regions, use spatial references (left/right/top/bottom/center).
+
+ANALYZE these UNCERTAINTY TYPES:
+
+1. OCCLUSION & VISIBILITY (⭐ Highest Priority)
+   - Objects blocking other surfaces
+   - Areas behind furniture/walls
+   - Regions only visible from extreme angles
+   → Pay MAXIMUM attention to occluded areas
+
+2. GEOMETRIC AMBIGUITY
+   - Unclear depth relationships
+   - Thin structures hard to localize
+   - Mirrors, reflections, transparent surfaces
+   - Ambiguous 3D structure
+
+3. LIGHTING & QUALITY
+   - Deep shadows with low visibility
+   - Overexposed/saturated regions
+   - Motion blur or defocus
+   - Specular highlights hiding details
+
+4. BOUNDARIES & INCOMPLETENESS
+   - Objects cut off at image edges
+   - Incomplete object views
+   - Tangential/grazing camera angles
+
+5. TEXTURE & FEATURES
+   - Textureless surfaces (blank walls/floors)
+   - Low-contrast uniform areas
+   - Repetitive patterns causing ambiguity
+
+OUTPUT REQUIREMENTS:
+List the TOP 5 most uncertain regions in order of priority. For each region:
+- Spatial location (e.g., "left wall behind sofa", "top-right corner")
+- Uncertainty type
+- Why it needs more observations
+- Approximate region size (small/medium/large)
+
+Focus your visual attention on these high-uncertainty regions while analyzing.
+

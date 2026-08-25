@@ -1,0 +1,7 @@
+env_level: "scene-level"
+env_backend: "habitat"
+
+# Optional: shared runtime labels for future metrics/logging split.
+scene_domain: "replica_scene"
+
+# scene-level/habitat currently requires scene_cfg in runs/*.yaml

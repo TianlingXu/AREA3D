@@ -1,0 +1,15 @@
+
+
+replica_root: "../Replica-Dataset/replica_v1/"
+scene_name: "room_0"
+initial: 15
+
+x_range: [0, 5]
+y_range: [0.5, 1.2]
+z_range: [-1.0, 2.0]
+
+pose_file: "../Replica-Dataset/Replica_Dataset/room_0/Sequence_1/traj_w_c.txt"
+scene_file: "../Replica-Dataset/replica_v1/room_0/habitat/mesh_semantic.ply"
+instance2class_mapping: "../Replica-Dataset/replica_v1/room_0/habitat/info_semantic.json"
+save_path: "../reply_semantic_nerf_out"
+navmesh_path: "../Replica-Dataset/replica_v1/room_0/habitat/mesh_semantic.navmesh"
