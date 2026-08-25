@@ -27,7 +27,6 @@ conda activate area3d
 
 - Install dependencies:
 ```Shell
-pip install -r src/vggt/requirements.txt
 pip install -r src/vggt-omega/requirements.txt
 pip install -e src/vggt-omega
 # scene-level rendering also requires habitat-sim (see Habitat-Sim docs for your CUDA version)
@@ -39,8 +38,6 @@ Request access and download [VGGT-Omega](https://huggingface.co/facebook/VGGT-Om
 export VGGT_OMEGA_CHECKPOINT=/path/to/vggt_omega_1b_512.pt
 ```
 
-(`src/vggt/` is kept for reference; the default pipeline uses VGGT-Omega.)
-
 ## Dataset
 
 - See https://github.com/facebookresearch/Replica-Dataset?tab=readme-ov-file for 3D asset download.
@@ -48,7 +45,7 @@ export VGGT_OMEGA_CHECKPOINT=/path/to/vggt_omega_1b_512.pt
 
 - Initial benchmark poses and images: see [DATASET_GENERATION.md](DATASET_GENERATION.md).
 
-## Scene-level
+## Start script
 
 ```bash
 conda activate area3d
