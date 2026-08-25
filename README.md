@@ -3,14 +3,9 @@
 
 <div align="center">
 
-#### [[Project Page]](https://area3d.github.io/) [[Paper]](https://area3d.github.io/area3d.pdf) [[ArXiv]]()
+#### [[Project Page]](https://area3d-page.github.io/) [[ArXiv]](https://arxiv.org/abs/2512.05131)
 
 </div>
-<!-- [Tianling Xu](https://wenlong.page)<sup>1</sup>, [Shengzhe Gan](https://www.chenwangjeremy.net/)<sup>1</sup>, [Leslie Gu](https://ai.stanford.edu/~zharu/)<sup>1</sup>, [Yuelei Li](https://yunzhuli.github.io/)<sup>1,2</sup>, [Fangneng Zhan](https://jiajunwu.com/)<sup>1</sup>, [Hanspeter Pfister](https://profiles.stanford.edu/fei-fei-li)<sup>1</sup>
-
-<!-- <sup>1</sup>Southern University of Science and Technology, <sup>2</sup>Harvard University
-<sup>3</sup>California Institute of Technology
-<sup>4</sup>Massachusetts Institute of Technology --> -->
 
 <img  src="media/teaser.png">
 
@@ -21,7 +16,7 @@
 - [ ] Release evaluation code.
 
 
-## 🔨Installation
+## Installation
 
 - Create a conda environment (includes Habitat-Sim for scene-level runs):
 ```Shell
