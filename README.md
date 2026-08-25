@@ -10,11 +10,6 @@
 <img  src="media/teaser.png">
 
 
-## TO DO
-- [x] Release installation guide.
-- [x] Release minimal start script.  
-- [ ] Release evaluation code.
-
 
 ## Installation
 
