@@ -33,6 +33,13 @@ Request access and download [VGGT-Omega](https://huggingface.co/facebook/VGGT-Om
 export VGGT_OMEGA_CHECKPOINT=/path/to/vggt_omega_1b_512.pt
 ```
 
+Download [InternVL2.5-8B](https://huggingface.co/OpenGVLab/InternVL2_5-8B) (or point to a local path):
+
+```Shell
+export VLM_MODEL_NAME=/path/to/InternVL2_5-8B
+# or leave unset to load from Hugging Face hub: OpenGVLab/InternVL2_5-8B
+```
+
 ## Dataset
 
 - See https://github.com/facebookresearch/Replica-Dataset?tab=readme-ov-file for 3D asset download.
@@ -45,7 +52,7 @@ export VGGT_OMEGA_CHECKPOINT=/path/to/vggt_omega_1b_512.pt
 ```bash
 conda activate area3d
 export VGGT_OMEGA_CHECKPOINT=/path/to/vggt_omega_1b_512.pt
-export VLM_MODEL_NAME=/path/to/InternVL2_5-8B    # optional
+export VLM_MODEL_NAME=/path/to/InternVL2_5-8B
 
 bash scripts/run_active_recon.sh room_0
 # bash scripts/run_active_recon.sh office_0 top_k_views=60
