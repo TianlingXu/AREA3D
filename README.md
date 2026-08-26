@@ -53,7 +53,7 @@ bash scripts/run_active_recon.sh room_0
 
 Entry point: `src/active_recon.py` (via `scripts/run_active_recon.sh`). Edit `src/configs/runs/<scene>.yaml` or pass `key=value` overrides.
 
-
+## Acknowledgement
 
 If you find this work useful in your research, please cite using the following BibTeX:
 
